@@ -1,7 +1,7 @@
 # OSSustain: Development Phases
 
-**Current Phase:** Phase 19: On-Demand Analysis Operator Readiness (approved; implementation in progress)
-**Current Status:** Phases 1–18 are complete and merged. Phase 18 merged in PR #23 (`4c124c6`). Phase 19 was approved by the project owner on 2026-11-26 and is in progress on `phase-19/operator-readiness`. Release follow-ups remain in `Memory.md`.
+**Current Phase:** Phases 1–19 complete; no Phase 20 defined.
+**Current Status:** Phase 19 merged in PR #24 (`f0dfb83`, implementation `16409b5`). Release follow-ups and current local operator prerequisites are recorded in `Memory.md`.
 
 Phase 1 is complete. Work proceeds in order; do not start a phase before its dependencies are done. Indicative effort assumes about one month total; the research phases (2–8) are the critical path.
 
@@ -194,7 +194,7 @@ Phase 16 was adopted and Phase 17 is complete.
 - **Estimate:** roughly 2–4 developer-days for the search-and-selection flow if existing analysis prerequisites are available; operational setup is tracked separately in proposed Phase 19.
 - **Status:** complete and merged to `main` in PR #23 (`4c124c6`). Search, selection, submission flow, frontend checks, and live worker analysis are recorded in `Memory.md`.
 
-### Phase 19: On-Demand Analysis Operator Readiness (approved; implementation in progress)
+### Phase 19: On-Demand Analysis Operator Readiness (complete; merged)
 - **Goal:** Make one-time operator setup predictable so researchers can use the analysis flow without configuring tokens, artifacts, or local services themselves.
 - **Dependencies:** Phase 18 and the existing Phase 13/16/17 deployment, worker, and account setup (complete).
 - **Scope proposal:** document and validate PostgreSQL/API/worker startup; required environment variables; selected model artifact availability and mount path; worker connectivity; first-admin provisioning; safe startup/preflight diagnostics; clean-machine setup and troubleshooting. Reuse the existing Compose worker and architecture; do not add a service, queue, or dependency without separate approval.
@@ -202,3 +202,4 @@ Phase 16 was adopted and Phase 17 is complete.
 - **Testing:** Compose/config validation; negative preflight cases for missing DB, token, worker, and artifact; successful fixture-based startup checks; opt-in live GitHub analysis smoke test.
 - **Acceptance criteria:** an operator can follow the documented setup once and verify readiness; a researcher with an invited account can analyze a public repository without local secrets or model files; missing prerequisites fail early with safe, actionable messages; no credentials are returned to frontend or logged.
 - **Definition of done:** documented setup and end-to-end readiness are verified, docs and `Memory.md` are updated, and no secret or model artifact is committed. Owner approval was recorded on 2026-11-26.
+- **Status:** complete and merged to `main` in PR #24 (`f0dfb83`, implementation `16409b5`); backend, frontend, pipeline, and container-build CI jobs passed. The current audit machine lacks private operator configuration and model artifacts, so its on-demand preflight is not ready until the documented setup is provisioned.
