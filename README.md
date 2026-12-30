@@ -2,6 +2,8 @@
 
 OSSustain is a research-oriented early-warning system for contribution-activity decline in public GitHub repositories. It includes a Python research pipeline and bounded on-demand worker, PostgreSQL, a Spring Boot API, and a React + TypeScript dashboard. See [PRD.md](PRD.md), [Architecture.md](Architecture.md), and [Phases.md](Phases.md) for product and research details.
 
+For a complete architecture, ML protocol/results, code map, security boundaries, and technical Q&A reference, see the [Project Technical Guide](docs/project-technical-guide.md).
+
 ## Local setup
 
 ### Prerequisites
