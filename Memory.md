@@ -6,16 +6,16 @@
 OSSustain studies whether public GitHub repositories face significant contribution-activity decline over 90 days. Architecture: Python research pipeline and bounded on-demand worker → PostgreSQL → Spring Boot API → React + TypeScript dashboard. See `PRD.md` and `Architecture.md`.
 
 ## Development Status
-Phases 1–18 are complete and merged to `main`; Phase 18 merged in PR #23 (`4c124c6`). Phase 19 (On-Demand Analysis Operator Readiness) was approved on 2026-11-26 and is in progress on `phase-19/operator-readiness`. Earlier phases and research dataset details are preserved below. Phase 5 produced 2,300 versioned snapshots across all 50 repositories: 395 labeled, 1,755 below the reference-activity minimum, and 150 with incomplete futures. Excluding purge gaps leaves 342 labeled train/validation/test snapshots. Phase 6 stored 23 features for every snapshot. PostgreSQL contains metadata and full commit histories for the 50-repository cohort (55,206 unique commits; 2,638 anonymized contributors), plus Phase 4 collaboration data (2,659 pull requests, 2,285 reviews, 17,647 non-PR issues). Collection completed for all 50 repositories within the approved caps. The quality report records four flags: two one-record differences from frozen screening counts and two repositories with zero collaboration events.
+Phases 1–19 are complete and merged to `main`; Phase 19 merged in PR #24 (`f0dfb83`, implementation `16409b5`). Earlier phase and research dataset details are preserved below. Phase 5 produced 2,300 versioned snapshots across all 50 repositories: 395 labeled, 1,755 below the reference-activity minimum, and 150 with incomplete futures. Excluding purge gaps leaves 342 labeled train/validation/test snapshots. Phase 6 stored 23 features for every snapshot. PostgreSQL contains metadata and full commit histories for the 50-repository cohort (55,206 unique commits; 2,638 anonymized contributors), plus Phase 4 collaboration data (2,659 pull requests, 2,285 reviews, 17,647 non-PR issues). Collection completed for all 50 repositories within the approved caps. The quality report records four flags: two one-record differences from frozen screening counts and two repositories with zero collaboration events.
 
 ## Current Phase
-Phase 19: On-Demand Analysis Operator Readiness is approved and in progress. Phase 18 merged in PR #23.
+Phases 1–19 are complete and merged to `main`. No Phase 20 is defined in `Phases.md`.
 
 ## Current Task
-Phase 19 adds an operator preflight command for required secrets, PostgreSQL and selected model artifact, local/production Compose configuration, Spring health, and worker-to-database connectivity. It adds a PowerShell helper to load ignored `.env` values for Spring Boot, documents operator setup versus researcher use, and avoids overwriting existing local setup files. Review CI found advisories in React Router plus development-only `cross-spawn` and `minimatch`; the router is updated to 7.18.7 and pinned transitive overrides resolve the vulnerable packages. The frontend Dockerfile copies the override manifest for its frozen install. All four hosted CI jobs now pass on commit `16409b5`. Phase 18 is complete and merged in PR #23 (`4c124c6`).
+Project audit (2026-12-30): backend Maven/Testcontainers suite passed (20 tests); pipeline suite passed (94, 1 opt-in database test skipped); Ruff lint passed, while format check reports 11 files needing formatting. Frontend lint, 34 tests, TypeScript check, and Vite production build passed using existing installed binaries; frozen pnpm 11.25.0 install could not be verified because npm registry DNS was unavailable. PostgreSQL 16.15 is healthy, Spring starts against schema V12 and `/actuator/health` returns UP, and Vite serves the app shell. On-demand preflight correctly remains blocked on this checkout because `.env`, `pipeline/config.yaml`, model artifacts, and the worker container are absent. Phase 19 implementation merged in PR #24 (`f0dfb83`); all four hosted CI jobs passed on implementation commit `16409b5`.
 
 ## Last Completed Task
-Phase 18 repository discovery and guided analysis merged in PR #23 (`4c124c6`), after search, selection, submit, retry, 34 frontend tests, and a successful live analysis smoke test. Phase 17 Authentication and Admin merged in PR #17 (`815f1fd`); local V12/bootstrap sign-in and password rotation verified. The Phase 17 sign-in API configuration fix merged in PR #19 (`0da099b`). Phase 16 On-Demand Repository Analysis merged in PR #16 (`be80014`), including the durable analysis queue, bounded worker, API, and `/analyze` UI. Phase 15 SHAP and Robustness Analyses merged in PR #15 (`0b961cc`), including validation-background probability SHAP, test-set target sensitivity, V10 explanation-method labels, and live dashboard results. Phase 14 Repository Comparison merged in PR #14 (`70a21a3`). Phase 13 Production Readiness merged in PR #13 (`9f27bb2`), including production containers and configuration, backup/restore, security checks, and GitHub Actions. The backend image vulnerability scan and hosted keyboard/Lighthouse audit remain release follow-ups; no hosted URL is configured.
+Phase 19 On-Demand Analysis Operator Readiness merged in PR #24 (`f0dfb83`, implementation `16409b5`), including safe preflight, environment loading, and operator setup docs. Project audit verified backend (20 tests), pipeline (94 passed, 1 opt-in skipped), frontend (34 tests), production build, PostgreSQL health, Spring health, and Vite startup. Local operator readiness is not configured on this machine; see blockers and testing status. Earlier phases: Phase 18 repository discovery and guided analysis merged in PR #23 (`4c124c6`); Phase 17 Authentication and Admin merged in PR #17 (`815f1fd`); Phase 16 On-Demand Repository Analysis merged in PR #16 (`be80014`); Phase 15 SHAP and Robustness Analyses merged in PR #15 (`0b961cc`); Phase 14 Repository Comparison merged in PR #14 (`70a21a3`); Phase 13 Production Readiness merged in PR #13 (`9f27bb2`). The backend image vulnerability scan and hosted keyboard/Lighthouse audit remain release follow-ups; no hosted URL is configured.
 
 ## Completed Phases
 Phase 1: Foundation
@@ -52,11 +52,10 @@ Phase 18: GitHub Repository Discovery and Guided Analysis — merged to main in 
 - Phase 18 implementation: public repository name search and URL/`owner/repository` lookup through an unauthenticated typed GitHub REST client; repository identity selection; canonical selected repository passed into existing bounded analysis submission; loading, empty, invalid, private/unavailable, rate-limit, retry, job-progress, and result states. No dependency or backend/schema/service change.
 
 ## Features In Progress
-Phase 19: operator readiness preflight, safe PowerShell environment loading, and setup/troubleshooting documentation.
+None recorded. All defined phases are merged; the local end-to-end on-demand stack still requires operator-provided configuration and assets.
 
 ## Pending Tasks
-- Phase 19: run final branch sync, tests, commit, and push for review.
-- Local `.env` contains secrets and remains ignored; never commit or print its values. Local PostgreSQL has one versioned dataset and 16 model versions; 12 local model files are present.
+- Current machine setup: `.env`, `pipeline/config.yaml`, and `pipeline/artifacts/` are absent. Configure these through the documented private operator workflow before running on-demand analyses; never commit or print secret values.
 - Phase 16 has no dedicated Stitch design; screen follows the current dashboard style and should receive visual review.
 - Phase 15 has no Stitch design in `UIUX/`; additions extend existing screens and can receive visual review if a reference is supplied.
 - Phase 13 release follow-ups: retry the full backend container OS scan (Docker Scout stalled while indexing and prior attempts could not retrieve Java/base-image vulnerability metadata); perform the keyboard walkthrough and Lighthouse audit when a deployment URL is selected.
@@ -67,7 +66,7 @@ Phase 19: operator readiness preflight, safe PowerShell environment loading, and
 The frozen screen and final collection differ by one issue for `protobuf-net/protobuf-net` and one pull request for `longitachi/ZLPhotoBrowser`. Two repositories (`kubernetes/client-go` and `hoochanlon/hamuleite`) have zero collaboration events, matching their frozen zero counts. These are recorded as quality flags; no stage is incomplete.
 
 ## Current Blockers
-No Phase 19 implementation blocker. Local operator preflight passed all checks, including real worker-to-database connectivity. Phase 13 release follow-ups remain: hosted keyboard/Lighthouse audit when a deployment URL exists and a full backend container OS scan.
+On-demand analysis cannot run end to end on this machine until private environment values, `pipeline/config.yaml`, selected model artifacts, and the worker are provisioned. Ruff format check currently reports 11 files needing formatting. Phase 13 release follow-ups remain: hosted keyboard/Lighthouse audit when a deployment URL exists and a full backend container OS scan.
 
 ## Technical Decisions
 - PostgreSQL 16.15 image; schema ownership remains with Flyway in `backend/`.
@@ -161,7 +160,7 @@ Phase 13 local stack passed container smoke checks at `http://localhost:8088`; f
 - Use only chronological evaluation and leakage-safe features in later research phases.
 
 ## Recommended Next Action
-Confirm the updated Phase 19 PR checks pass, then review and merge it; Phase 18 is already merged. Phase 13 hosted release follow-ups remain separate.
+Provision the machine using the documented private operator setup, start the worker, and rerun preflight before claiming live on-demand analysis is ready. Review the 11 Ruff formatting findings and rerun formatting checks. Phase 13 hosted release follow-ups remain separate.
 
 ## Last Updated
-2026-12-05, `phase-19/operator-readiness` — patched router/transitive advisories and frontend Docker build; all four hosted CI jobs pass on `16409b5`.
+2026-12-30, `phase-19/audit-handoff` — reconciled Phase 19 merge status and recorded local audit results and operator prerequisites.
